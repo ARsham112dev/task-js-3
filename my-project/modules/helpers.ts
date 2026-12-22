@@ -64,11 +64,11 @@ export function renderTask(task: ITask, tasksContainer: HTMLDivElement): void {
   actionsContainer.className = "task-actions";
   const editContainer = actionsContainer.appendChild(createEditContainer);
   editContainer.className = "edit-btn";
-  editContainer.innerHTML = '<img src="asssets/icons/edit-icon.png" icon">';
+  editContainer.innerHTML = '<img src="assets/icons/edit-icon.png" icon">';
   const deleteButton = actionsContainer.appendChild(createDeleteButton);
   deleteButton.className = "delete-btn";
   deleteButton.innerHTML =
-    '<img src="asssets/icons/delete-icon.png" alt="edit icon">';
+    '<img src="assets/icons/delete-icon.png" alt="edit icon">';
   const saveEditBtn = actionsContainer.appendChild(createSaveEditBtn);
   saveEditBtn.className = "save-edit-btn";
   saveEditBtn.id = task.id;
