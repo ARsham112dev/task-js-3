@@ -292,6 +292,10 @@ main {
     font-weight: 600;
     font-size: 12px;
 }
+.completed {
+  text-decoration: line-through;
+
+}
 
 .dis-none {
     display: none;
