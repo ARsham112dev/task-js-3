@@ -2,6 +2,7 @@ export interface ITask {
   name: string;
   level: string;
   id: string;
+  isActive: boolean;
 }
 export function deleteTask(tasks: ITask[], deleteBtn: HTMLButtonElement) {
   const taskContainer = deleteBtn.closest(".task-container") as HTMLElement;
@@ -50,6 +51,7 @@ export function renderTask(task: ITask, tasksContainer: HTMLDivElement): void {
   const checkBox = taskStatus.appendChild(createCheckBox);
   checkBox.type = "checkbox";
   checkBox.className = "task-checkbox";
+  checkBox.id = task.id;
   const taskName = taskStatus.appendChild(createTaskName);
   taskName.type = "text";
   taskName.value = task.name;
@@ -91,11 +93,13 @@ export function addTask(
     name: addTaskInput.value,
     level: taskLevelSelect.value,
     id: renderRandomId(tasks),
+    isActive: true,
   };
   tasks.push(task);
   renderTask(task, tasksContainer);
   addTaskInput.value = "";
   localStorage.setItem("tasks", JSON.stringify(tasks));
+  console.log(task);
 }
 export function randomLetter(randomId: string, fullText: string): string {
   for (let i = 0; i < 6; i++) {
@@ -126,7 +130,6 @@ export function editDisplayNone(
   cancelBtn.classList.remove("dis-none");
   button.classList.add("dis-none");
 }
-
 
 export function resetAllTasks(tasksContainer: HTMLDivElement): void {
   const allTasks = tasksContainer.querySelectorAll(".task-container");
@@ -196,9 +199,45 @@ export function saveEdit(target: HTMLElement, tasks: ITask[]): void {
   target.classList.add("dis-none");
   editBtn.classList.remove("dis-none");
   deleteBtn.classList.remove("dis-none");
-  console.log(cancelBtn);
   cancelBtn.classList.add("dis-none");
-  taskName.disabled = true
-  taskName.setAttribute("readonly", "")
+  taskName.disabled = true;
+  taskName.setAttribute("readonly", "");
+  taskContainer.classList.remove("editing");
   localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+export function updateTaskCount(allChipValue: HTMLSpanElement): void {
+  const tasks: ITask[] = JSON.parse(localStorage.getItem("tasks") || "[]");
+  allChipValue.textContent = String(tasks.length);
+}
+export function updateActiveCount(activeChipValue: HTMLSpanElement): void {
+  const tasks: ITask[] = JSON.parse(localStorage.getItem("tasks") || "[]");
+  const value = tasks.filter((task) => task.isActive).length;
+  activeChipValue.textContent = String(value);
+}
+export function updateCompletedCount(completedChipValue: HTMLSpanElement): void {
+  const tasks: ITask[] = JSON.parse(localStorage.getItem("tasks") || "[]");
+  const value = tasks.filter((task) => !task.isActive).length;
+  completedChipValue.textContent = String(value);
+}
+export function cancelEdit(cancelBtn:HTMLButtonElement):void{
+    const taskContainer = cancelBtn.closest(".task-container") as HTMLDivElement;
+  const taskName = taskContainer.querySelector(
+    ".task-name",
+  ) as HTMLInputElement;
+
+  const saveBtn = taskContainer.querySelector(
+    ".save-edit-btn",
+  ) as HTMLButtonElement;
+  const editBtn = taskContainer.querySelector(".edit-btn") as HTMLButtonElement;
+  const deleteBtn = taskContainer.querySelector(
+    ".delete-btn",
+  ) as HTMLButtonElement;
+
+  saveBtn.classList.add("dis-none");
+  editBtn.classList.remove("dis-none");
+  deleteBtn.classList.remove("dis-none");
+  cancelBtn.classList.add("dis-none");
+  taskContainer.classList.remove("editing");
+  taskName.disabled = true;
+  taskName.setAttribute("readonly", "");
 }
