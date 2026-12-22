@@ -554,11 +554,18 @@ main {
         font-size: 10px;
         padding: 4px 6px;
     }
+     #add-task-btn{
+        margin-top: 20px;
+    }
+
 }
 
-@media (max-width: 360px) {
+@media (max-width: 480px) {
     #task-manager {
         padding: 16px 10px;
+    }
+    #add-task-btn{
+        margin-top: 20px;
     }
 
     .task-container {
