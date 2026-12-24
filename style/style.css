@@ -553,7 +553,7 @@ main {
         flex: 1;
         width: auto;
         font-size: 12px;
-        width: 150px;
+        width: 190px;
     }
 
     .task-actions {
@@ -601,7 +601,7 @@ main {
     }
 
     .task-name {
-        width: 150px;
+        width: 190px;
     }
 }
 
